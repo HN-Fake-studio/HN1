@@ -5,7 +5,7 @@ cards = ""
 for p in items:
     cards += f'''
     <div class="card">
-      <img src="{p["img"]}" alt="{p["name"]}">
+      {("<img src=\"" + p["img"] + "\" alt=\"" + p["name"] + "\">") if p["img"] else ""}
       <h3>{p["name"]}</h3>
       <p>{p["price"]} บาท</p>
       <a href="{p["link"]}" rel="sponsored nofollow">ดูสินค้า</a>
