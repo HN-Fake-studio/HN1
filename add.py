@@ -15,7 +15,22 @@ except Exception as e:
 name = name or input("ชื่อสินค้า: ").strip()
 price = price or input("ราคา: ").strip()
 if not img:
-    img = input("ลิงก์รูป (เว้นว่างได้): ").strip()
+    import glob, shutil, time
+    D = "/storage/emulated/0/Download"
+    fs = [f for f in glob.glob(D + "/*") if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))]
+    fs.sort(key=os.path.getmtime, reverse=True)
+    fs = fs[:5]
+    for n, f in enumerate(fs, 1):
+        print(n, os.path.basename(f))
+    if not fs:
+        print("ไม่พบรูปใน Download (เช็กสิทธิ์ด้วย termux-setup-storage)")
+    else:
+        c = input("เลือกเลขรูป (Enter=1, 0=ไม่ใส่รูป): ").strip() or "1"
+        if c.isdigit() and 1 <= int(c) <= len(fs):
+            os.makedirs("images", exist_ok=True)
+            ext = os.path.splitext(fs[int(c) - 1])[1].lower()
+            img = f"images/{int(time.time())}{ext}"
+            shutil.copy(fs[int(c) - 1], img)
 desc = ""
 try:
     key = open(os.path.expanduser("~/.gemini_key")).read().strip()
